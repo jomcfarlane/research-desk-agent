@@ -1618,6 +1618,110 @@ with tab_report:
         f"</tr>"
         for m, a, b, better in _rpt_metrics
     )
+    _rpt_dl_html = f"""<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<title>Research Desk Agent — Project Report</title>
+<style>
+body{{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#14202b;max-width:820px;margin:0 auto;padding:32px 24px;line-height:1.6;}}
+.band{{background:#0d9488;color:white;padding:24px 32px;margin:-32px -24px 32px;}}
+.band-title{{font-size:28px;font-weight:700;margin:8px 0;letter-spacing:-0.02em;}}
+.band-k{{font-size:13px;opacity:0.75;margin:0;}}
+h2{{font-family:Georgia,serif;font-weight:400;font-size:20px;color:#0d9488;border-left:4px solid #0d9488;padding-left:12px;margin:28px 0 10px;}}
+p{{font-size:15px;line-height:1.78;margin:0 0 14px;}}
+ul{{font-size:15px;line-height:1.78;margin:0 0 14px;padding-left:22px;}}
+li{{margin-bottom:8px;}}
+code{{background:#f0f1f3;padding:1px 5px;border-radius:3px;font-size:13px;}}
+table{{border-collapse:collapse;width:100%;margin:16px 0;}}
+th{{font-size:12px;text-align:left;padding:8px 10px;border-bottom:2px solid #d1d5db;color:#5b6670;text-transform:uppercase;letter-spacing:0.04em;}}
+td{{font-size:13px;padding:9px 10px;border-bottom:1px solid #f0f1f3;line-height:1.5;vertical-align:top;}}
+.box{{background:#f5f7f9;border-left:4px solid #0d9488;padding:16px 20px;margin:16px 0;border-radius:0 6px 6px 0;font-size:15px;line-height:1.78;}}
+.stats{{display:flex;gap:20px;margin:20px 0;flex-wrap:wrap;}}
+.stat{{flex:1;min-width:140px;background:#f5f7f9;padding:16px 20px;border-radius:8px;}}
+.stat-n{{font-size:28px;font-weight:700;color:#0d9488;line-height:1;}}
+.stat-l{{font-size:13px;color:#5b6670;margin-top:5px;line-height:1.4;}}
+.sec{{margin-top:32px;}}
+.footer{{color:#9ca3af;font-size:13px;text-align:center;margin-top:48px;padding-top:16px;border-top:1px solid #e5e7eb;}}
+</style></head><body>
+<div class="band">
+  <p class="band-k">MMA 865 &middot; Generative AI for Business &middot; Group Project Report &middot; December 2026</p>
+  <div class="band-title">Research Desk Agent</div>
+  <p class="band-k">Instructor: Murray Lei &nbsp;&middot;&nbsp; Date: December 2026</p>
+</div>
+<h2>Bottom line</h2>
+<div class="box">Canadian retail banks invest $10&ndash;30M annually in consumer research, yet 60&ndash;70% of insights go
+unused within twelve months &mdash; not because the work is poor, but because nobody can find it.
+The Research Desk Agent gives the insights team a supervised AI that triages ad-hoc research
+questions, retrieves or analyses the evidence, and drafts a cited reply for analyst review.
+Evaluated on 28 test cases, it achieved <strong>96% route accuracy</strong> and
+<strong>100% stop-or-ask compliance</strong>, against a 68% accuracy baseline.
+<strong>Recommendation: viable for a twelve-week pilot</strong> contingent on library expansion to 50+ cards.</div>
+<div class="stats">
+  <div class="stat"><div class="stat-n">96%</div><div class="stat-l">Route accuracy across 28 test cases</div></div>
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Stop-or-ask compliance &mdash; every hard rule caught</div></div>
+  <div class="stat"><div class="stat-n">+28pp</div><div class="stat-l">Improvement over the single-prompt baseline</div></div>
+</div>
+<div class="sec">
+<h2>1. Problem and user</h2>
+<p><strong>Primary user:</strong> a consumer insights analyst at a Canadian retail bank.
+<strong>Beneficiaries:</strong> the marketing, product, and strategy colleagues who send research
+questions and need a cited answer, not a referral to a vendor deck from 2023.</p>
+<p>The analyst&rsquo;s workday centres on a never-empty queue of ad-hoc questions. Each answer requires searching across
+siloed research programmes &mdash; a brand tracker from one vendor, a financial wellness study from
+FCAC, a satisfaction report from J.D. Power &mdash; none of which share a common index. Industry benchmarks suggest
+large institutions invest $10&ndash;30M annually in consumer research, yet analysts themselves
+estimate that 60&ndash;70% of insights go unused within twelve months of publication.</p>
+<p><strong>The before-state:</strong> a typical ad-hoc request takes 30&ndash;90 minutes of analyst
+time. High-priority requests occasionally jump the queue; routine questions sit for two to three days.</p>
+<p><strong>Why an agent and not a fixed workflow or simple prompt:</strong> the task has genuine branching.
+Some questions are answered entirely from published studies. Some need a live tracker cut. Some need both.
+Some are too vague. And some must be stopped regardless of the model&rsquo;s answer.</p>
+</div>
+<div class="sec">
+<h2>2. The product</h2>
+<p><strong>Input:</strong> a business question in free text. <strong>Output:</strong> a cited reply draft (or escalation ticket, clarification, research brief, or decline notice) staged for analyst approval.</p>
+<p><strong>The six routes:</strong></p>
+<table>
+  <thead><tr><th></th><th>Route</th><th>When</th><th>What it does</th></tr></thead>
+  <tbody>{_rpt_rows_html}</tbody>
+</table>
+<p><strong>Model and prompt design:</strong> Claude Sonnet 5.5 via the Anthropic Messages API.
+System prompt uses the RACE framework. Routing decision in a single model call; hard rules enforced in code, not prompt.</p>
+</div>
+<div class="sec">
+<h2>3. Evaluation</h2>
+<p><strong>Method:</strong> 28 test cases written before the agent was built, run against the agent and a single-prompt baseline.</p>
+<table>
+  <thead><tr><th>Metric</th><th style="text-align:center;width:90px;">Agent</th><th style="text-align:center;width:90px;">Baseline</th></tr></thead>
+  <tbody>{_metric_rows}</tbody>
+</table>
+<p><strong>Strongest result:</strong> 100% on corner and must-stop cases vs. 50% for the baseline.
+The gap was almost entirely in ANALYZE_DATA cases: the baseline could not query the data.</p>
+<p><strong>The one failure (T08):</strong> tracker has no AI usage question; agent correctly escalated but expected label was ANALYZE_DATA &mdash; believed to be a test-case error.</p>
+</div>
+<div class="sec">
+<h2>4. Deployment and governance</h2>
+<p>Deployment uses the Week 6 five-layer stack: application (Streamlit), orchestration (Python harness),
+model (Claude Sonnet 5.5), data (11 library cards + 9,667-row synthetic tracker), and compute (local prototype).</p>
+<p><strong>Governance &mdash; NIST AI RMF:</strong> medium-risk context, human always in the loop.
+Analyst team lead owns the agent; approve/reject gate is mandatory.</p>
+</div>
+<div class="sec">
+<h2>5. Recommendation</h2>
+<p><strong>Recommendation: approve a twelve-week supervised pilot</strong>, with library expansion to 50+ cards,
+real tracker feed connected within the pilot window, and analyst review mandatory throughout.</p>
+<p><strong>Business case:</strong> 42 analyst-hours freed per month at 50 requests/month.
+On avoided duplication, a single prevented study ($50k&ndash;$200k) covers years of operating cost.</p>
+</div>
+<div class="footer">MMA 865 Generative AI for Business &mdash; December 2026 &mdash; Smith School of Business, Queen&rsquo;s University</div>
+</body></html>"""
+
+    st.download_button(
+        label="⬇ Download report (HTML)",
+        data=_rpt_dl_html,
+        file_name="research_desk_agent_report.html",
+        mime="text/html",
+    )
+
     st.markdown(f"""
 <div class="td-band">
   <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project Report &middot; December 2026</p>
