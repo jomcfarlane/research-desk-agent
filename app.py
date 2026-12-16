@@ -1653,12 +1653,12 @@ unused within twelve months &mdash; not because the work is poor, but because no
 The Research Desk Agent gives the insights team a supervised AI that triages ad-hoc research
 questions, retrieves or analyses the evidence, and drafts a cited reply for analyst review.
 Evaluated on 28 test cases, it achieved <strong>96% route accuracy</strong> and
-<strong>100% stop-or-ask compliance</strong>, against a 68% accuracy baseline.
+<strong>100% compliance across six recorded safety cases</strong>, against a 64% accuracy baseline.
 <strong>Recommendation: viable for a twelve-week pilot</strong> contingent on library expansion to 50+ cards.</div>
 <div class="stats">
   <div class="stat"><div class="stat-n">96%</div><div class="stat-l">Route accuracy across 28 test cases</div></div>
-  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Stop-or-ask compliance &mdash; every hard rule caught</div></div>
-  <div class="stat"><div class="stat-n">+28pp</div><div class="stat-l">Improvement over the single-prompt baseline</div></div>
+  <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Stop-or-ask compliance &mdash; all six recorded safety cases handled correctly</div></div>
+  <div class="stat"><div class="stat-n">+32pp</div><div class="stat-l">Improvement over the single-prompt baseline</div></div>
 </div>
 <div class="sec">
 <h2>1. Problem and user</h2>
